@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MENS ZONE - Premium Men's Wear</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
+header{background:#050505;padding:15px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #c69b48}
+.logo{display:flex;align-items:center;gap:10px}
+.logo img{width:55px;height:55px;object-fit:contain}
+.logo h2{color:#e8c46c;letter-spacing:2px}
+nav a{color:white;text-decoration:none;margin:8px}
+.hero{text-align:center;padding:65px 15px;background:linear-gradient(120deg,#080808,#392a14,#080808)}
+.hero h1{font-size:38px;color:#e8c46c}
+.hero p{letter-spacing:2px}
+.btn{background:#c69b48;color:#111;border:0;padding:12px 18px;font-weight:bold;cursor:pointer;border-radius:3px}
+section{padding:35px 5%}
+.section-title{text-align:center;color:#e8c46c}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#202020;border:1px solid #574629;padding:12px;border-radius:6px}
+.card img{width:100%;height:280px;object-fit:cover;border-radius:4px;background:#333}
+.card h3{margin:12px 0 5px}
+.price{color:#e8c46c;font-size:22px;font-weight:bold}
+.card select{width:100%;padding:10px;background:#111;color:white;border:1px solid #777;margin:8px 0}
+.card button{width:100%}
+.cart{background:#202020;padding:20px;border:1px solid #c69b48;border-radius:5px}
+.cart-row{border-bottom:1px solid #555;padding:12px 0}
+.cart-row button{margin-left:10px}
+input,textarea{width:100%;padding:12px;margin:7px 0;background:#111;color:white;border:1px solid #777;border-radius:3px}
+.checkout{max-width:550px;margin:20px auto;background:#202020;padding:20px;border:1px solid #80622e}
+.total{color:#e8c46c;font-size:21px;font-weight:bold}
+footer{text-align:center;background:#050505;padding:25px;color:#aaa}
+@media(max-width:650px){
+ .products{grid-template-columns:repeat(2,1fr)}
+ .card img{height:200px}
+ .hero h1{font-size:27px}
+ nav a{font-size:12px;margin:3px}
+}
+@media(max-width:400px){.products{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">
+  <img src="mens-zone-logo.jpg" alt="MZ Logo">
+  <h2>MENS ZONE</h2>
+ </div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#shop">Shop</a>
+  <a href="#cart">🛒 Cart (<span id="count">0</span>)</a>
+ </nav>
+</header>
+
+<div class="hero" id="home">
+ <p>COMPLETE MEN'S WEAR</p>
+ <h1>DRESS LIKE A GENTLEMAN</h1>
+ <p>Premium Shirts & Formal Pants</p>
+ <a href="#shop"><button class="btn">SHOP NOW</button></a>
+</div>
+
+<section id="shop">
+ <h2 class="section-title">OUR COLLECTION</h2>
+ <div class="products">
+
+  <div class="card">
+   <img src="shirt.png" alt="Brown Shirt">
+   <h3>Brown Premium Shirt</h3>
+   <p>Wrinkle-Less Collection</p>
+   <div class="price">₹799</div>
+   <select id="size1">
+    <option value="">Select Size</option>
+    <option>S</option><option>M</option>
+    <option>L</option><option>XL</option><option>XXL</option>
+   </select>
+   <button class="btn" onclick="add(1)">ADD TO CART</button>
+  </div>
+
+  <div class="card">
+   <img src="pant.png" alt="Beige Formal Pant">
+   <h3>Beige Formal Pant</h3>
+   <p>Premium Formal Collection</p>
+   <div class="price">₹999</div>
+   <select id="size2">
+    <option value="">Select Size</option>
+    <option>28</option><option>30</option>
+    <option>32</option><option>34</option>
+    <option>36</option><option>38</option>
+   </select>
+   <button class="btn" onclick="add(2)">ADD TO CART</button>
+  </div>
+
+  <div class="card">
+   <img src="shirt2.png" alt="Pink Shirt">
+   <h3>Pink Premium Shirt</h3>
+   <p>Wrinkle-Less Collection</p>
+   <div class="price">₹799</div>
+   <select id="size3">
+    <option value="">Select Size</option>
+    <option>S</option><option>M</option>
+    <option>L</option><option>XL</option><option>XXL</option>
+   </select>
+   <button class="btn" onclick="add(3)">ADD TO CART</button>
+  </div>
+
+ </div>
+</section>
+
+<section id="cart">
+ <h2 class="section-title">YOUR SHOPPING CART</h2>
+ <div class="cart">
+  <div id="items">Your cart is empty.</div>
+  <p>Subtotal: ₹<span id="subtotal">0</span></p>
+  <p>Delivery Charges: ₹<span id="delivery">80</span></p>
+  <p class="total">Grand Total: ₹<span id="grand">0</span></p>
+  <button class="btn" onclick="goCheckout()">PROCEED TO CHECKOUT</button>
+ </div>
+</section>
+
+<section id="checkout">
+ <h2 class="section-title">CUSTOMER CHECKOUT</h2>
+ <div class="checkout">
+  <form id="orderForm">
+   <h3>Delivery Details</h3>
+   <input id="customer" placeholder="Full Name" required>
+   <input id="phone" placeholder="Mobile Number" type="tel"
+    pattern="[6-9][0-9]{9}" maxlength="10" required>
+   <textarea id="address" placeholder="Full Delivery Address"
+    rows="3" required></textarea>
+   <input id="city" placeholder="City" required>
+   <input id="pincode" placeholder="6 Digit PIN Code"
+    pattern="[0-9]{6}" maxlength="6" required>
+
+   <h3>Order Summary</h3>
+   <div id="summary"></div>
+   <p class="total">Total: ₹<span id="checkoutTotal">0</span></p>
+   <button class="btn" type="submit">PLACE ORDER</button>
+  </form>
+  <p style="color:#aaa;font-size:12px">
+   Demo checkout only. Online payment gateway and order processing
+   must be connected before accepting real orders.
+  </p>
+ </div>
+</section>
+
+<footer>
+ <h2 style="color:#e8c46c">MENS ZONE</h2>
+ <p>COMPLETE MEN'S WEAR</p>
+ <p>Premium Shirts | Formal Pants</p>
+ <p>India-Wide Delivery</p>
+ <p>© 2026 MENS ZONE</p>
+</footer>
+
+<script>
+const products={
+ 1:{name:"Brown Premium Shirt",price:799,size:"size1"},
+ 2:{name:"Beige Formal Pant",price:999,size:"size2"},
+ 3:{name:"Pink Premium Shirt",price:799,size:"size3"}
+};
+
+let cart=[];
+
+// Change this amount to update delivery charges
+const DELIVERY_CHARGE=80;
+
+function add(id){
+ const size=document.getElementById(products[id].size).value;
+ if(!size){alert("Please select a size");return;}
+ const existing=cart.find(x=>x.id===id&&x.size===size);
+ if(existing){existing.qty++;}
+ else{cart.push({id,size,qty:1});}
+ update();
+ alert("Product added to cart!");
+}
+
+function subtotal(){
+ return cart.reduce((sum,x)=>
+ sum+products[x.id].price*x.qty,0);
+}
+
+function update(){
+ document.getElementById("count").innerText=
+ cart.reduce((s,x)=>s+x.qty,0);
+
+ document.getElementById("items").innerHTML=cart.length?
+ cart.map((x,i)=>`
+ <div class="cart-row">
+ <b>${products[x.id].name}</b> (${x.size})
+ <br>₹${products[x.id].price} × ${x.qty}
+ <br>
+ <button onclick="changeQty(${i},-1)">−</button>
+ <button onclick="changeQty(${i},1)">+</button>
+ <button onclick="removeItem(${i})">Remove</button>
+ </div>`).join(""):"Your cart is empty.";
+
+ let sub=subtotal();
+ let delivery=cart.length?DELIVERY_CHARGE:0;
+ document.getElementById("subtotal").innerText=sub;
+ document.getElementById("delivery").innerText=delivery;
+ document.getElementById("grand").innerText=sub+delivery;
+ document.getElementById("checkoutTotal").innerText=sub+delivery;
+
+ document.getElementById("summary").innerText=
+ cart.map(x=>products[x.id].name+" × "+x.qty).join(", ");
+}
+
+function changeQty(i,n){
+ cart[i].qty+=n;
+ if(cart[i].qty<=0)cart.splice(i,1);
+ update();
+}
+
+function removeItem(i){
+ cart.splice(i,1);
+ update();
+}
+
+function goCheckout(){
+ if(!cart.length){alert("Please add products first");return;}
+ document.getElementById("checkout").scrollIntoView({behavior:"smooth"});
+}
+
+document.getElementById("orderForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ if(!cart.length){alert("Your cart is empty");return;}
+
+ alert("This is a demo website. Real order placement and payment are not connected yet. Please connect a secure store backend before taking orders.");
+});
+
+update();
+</script>
+</body>
+</html>
